@@ -1,84 +1,220 @@
-# Emotion-Detection-System-from-Voice-Analysis
+# 🎙️ Emotion Detection System from Voice Analysis
 
-# Objective: 
-The primary objectives of this project are:  
-- To develop a machine learning model capable of classifying emotions from voice recordings.  
-- To implement a real-time recording system for live emotion detection.  
-- To create an interactive and visually appealing interface for users.  
-- To ensure high accuracy in emotion prediction using feature extraction techniques.
+## Introduction
 
-# Tools
-- Librosa – For audio feature extraction (MFCC, chroma, mel spectrogram)  
-- Scikit-learn – For machine learning (SVM classifier, data preprocessing)  
-- Matplotlib – For visualization of results  
-- IPython & Google Colab – For interactive web-based execution  
-- Pydub – For audio file handling  
-- Joblib – For model serialization  
+This project is an **Emotion Detection System from Voice Analysis** developed using **Machine Learning and Audio Processing techniques**.
 
-# Dataset
-- RAVDESS (Ryerson Audio-Visual Database of Emotional Speech and Song)  
-  - Contains 24 professional actors (12 male, 12 female)  
-  - 8 emotional states: *neutral, calm, happy, sad, angry, fearful, disgust, surprised*  
+The main objective of this project is to identify human emotions by analyzing voice recordings. The system extracts important audio features from speech signals and uses a Machine Learning model to classify the emotions.
 
-# Code Explain
+Human speech contains different characteristics such as pitch, frequency, tone, and intensity that can help identify emotional states.
 
-**Emotion Detection System Code Explanation**  
+This project uses the **RAVDESS (Ryerson Audio-Visual Database of Emotional Speech and Song)** dataset to train the model and predict different emotions from voice recordings.
 
+The system can identify eight different emotional states:
 
-### **1. System Overview**  
-The system is built as a modular pipeline that records audio, extracts meaningful features, trains a machine learning model, and predicts emotions. It uses **Librosa** for audio processing, **Scikit-learn** for machine learning, and **IPython** for interactive visualization.  
+- Neutral
+- Calm
+- Happy
+- Sad
+- Angry
+- Fearful
+- Disgust
+- Surprised
 
-### **2. Configuration (Config Class)**  
-The `Config` class centralizes all system settings, including:  
-- **Audio parameters** (sample rate, duration, MFCC coefficients)  
-- **File paths** (model and dataset directories)  
-- **Emotion labels** (neutral, happy, sad, angry, etc.)  
-- **Directory setup** (ensures required folders exist)  
+The project also provides a live voice recording feature to analyze speech and predict emotions.
 
-### **3. Audio Processing (AudioProcessor Class)**  
-This class handles feature extraction from audio files:  
-- **MFCCs (Mel-Frequency Cepstral Coefficients)** – Captures spectral features of speech.  
-- **Chroma Features** – Represents pitch and harmonic content.  
-- **Mel Spectrogram** – Simulates human auditory perception.  
-- **Preprocessing** – Trims silence and normalizes audio.  
+---
 
-### **4. Model Training (EmotionTrainer Class)**  
-The system uses a **Support Vector Machine (SVM)** for classification:  
-- **Data Loading** – Reads audio files and extracts features.  
-- **Train-Test Split** – 80% training, 20% testing.  
-- **Feature Scaling** – Standardizes features for better model performance.  
-- **Training & Evaluation** – Trains the model and displays accuracy metrics.  
-- **Model Saving** – Stores the trained model for future use.  
+## Methods
 
-### **5. Recording System (LiveRecorder Class)**  
-A browser-based audio recorder with:  
-- **Noise Suppression & Echo Cancellation** – Improves recording quality.  
-- **Real-Time Waveform Visualization** – Shows audio levels during recording.  
-- **Automatic Saving** – Converts recordings to WAV format.  
-- **Error Handling** – Detects failed recordings and prompts retries.  
+### 1. Dataset Collection
 
-### **6. Main Application (EmotionApp Class)**  
-Orchestrates the entire workflow:  
-- **Training Mode** – Loads data, trains, and evaluates the model.  
-- **Prediction Mode** – Records speech, extracts features, and predicts emotions.  
-- **Results Display** – Shows emotion probabilities and waveform.  
+The project uses the **RAVDESS dataset**, which contains emotional speech and song recordings from 24 professional actors.
 
-### **7. User Interface**  
-The system provides two interfaces:  
-- **Console Menu** – For command-line interaction.  
-- **Interactive Web UI** – Buttons for recording and analysis with real-time feedback.  
+The dataset includes eight emotional categories:
 
-### **8. Key Features**  
-- **Accurate Predictions** – Uses optimized feature extraction and SVM.  
-- **Robust Recording** – Handles noise and varying speech lengths.  
-- **Visual Feedback** – Displays waveforms, probabilities, and confusion matrices.  
-- **Easy Deployment** – Works in Google Colab and local environments.  
+- Neutral
+- Calm
+- Happy
+- Sad
+- Angry
+- Fearful
+- Disgust
+- Surprised
 
-### **9. Workflow**  
-1. **Train the model** on a labeled dataset.  
-2. **Record speech** via microphone or upload.  
-3. **Extract features** (MFCCs, chroma, etc.).  
-4. **Predict emotion** using the trained model.  
-5. **Display results** with confidence scores.  
+These audio recordings are used to train and evaluate the Machine Learning model.
 
+### 2. Audio Preprocessing
 
+Audio preprocessing is performed to prepare voice recordings for feature extraction.
+
+The preprocessing steps include:
+
+- Loading audio files
+- Trimming unnecessary silence
+- Normalizing audio signals
+- Converting audio into the required format
+- Preparing audio data for feature extraction
+
+This helps improve the quality and consistency of audio data.
+
+### 3. Feature Extraction
+
+Feature extraction is one of the important steps in voice emotion detection.
+
+The project uses Librosa to extract the following audio features:
+
+**MFCC (Mel-Frequency Cepstral Coefficients)**
+
+MFCC captures important spectral characteristics of speech and helps identify differences in voice patterns.
+
+**Chroma Features**
+
+Chroma features represent pitch-related and harmonic information in audio signals.
+
+**Mel Spectrogram**
+
+Mel Spectrogram represents the frequency content of audio based on the human auditory perception scale.
+
+These features help the model understand different characteristics of human speech.
+
+### 4. Model Training
+
+The project uses a **Support Vector Machine (SVM)** classifier for emotion classification.
+
+The extracted audio features are used as input to train the Machine Learning model.
+
+The dataset is divided into:
+
+- 80% Training Data
+- 20% Testing Data
+
+Feature scaling is applied before model training to standardize the extracted features.
+
+The trained model learns patterns from different emotional voice recordings and uses them to classify new audio inputs.
+
+### 5. Model Evaluation
+
+After training, the model is evaluated using the testing dataset.
+
+The evaluation process includes:
+
+- Accuracy
+- Classification Report
+- Confusion Matrix
+- Emotion Classification Performance
+
+These evaluation techniques help understand how effectively the model identifies different emotional states.
+
+### 6. Live Voice Recording
+
+The project also includes a live voice recording system.
+
+Users can record their voice through a microphone and analyze the recording.
+
+The system processes the recorded audio, extracts the required features, and passes them to the trained SVM model for emotion prediction.
+
+---
+
+## Output
+
+The system accepts voice recordings as input and predicts the emotional state of the speaker.
+
+### Prediction Workflow
+
+```text
+Voice Recording
+       ↓
+Audio Preprocessing
+       ↓
+Feature Extraction
+       ↓
+MFCC + Chroma + Mel Spectrogram
+       ↓
+Feature Scaling
+       ↓
+SVM Classification Model
+       ↓
+Emotion Prediction
+       ↓
+Emotion Probability
+```
+
+### Supported Emotion Predictions
+
+The model classifies voice recordings into eight emotional categories:
+
+1. Neutral
+2. Calm
+3. Happy
+4. Sad
+5. Angry
+6. Fearful
+7. Disgust
+8. Surprised
+
+### Visualization Output
+
+The project generates visualizations to understand audio characteristics and prediction results.
+
+**Audio Waveform**
+
+![Audio Waveform](Audio_Waveform.png)
+
+**Emotion Probability**
+
+![Emotion Probability](emotion_probability.png)
+
+### Application Output
+
+The system displays the predicted emotion and corresponding probability scores through its interactive interface.
+
+---
+
+## Conclusion
+
+This project demonstrates how **Machine Learning and Audio Processing techniques** can be used to recognize human emotions through voice analysis.
+
+By using Librosa for audio feature extraction and an SVM classifier for emotion prediction, the system identifies different emotional patterns from voice recordings.
+
+The project covers the complete Machine Learning workflow, including dataset collection, audio preprocessing, feature extraction, model training, evaluation, and live emotion prediction.
+
+The system can be further improved by:
+
+- Using larger and more diverse voice datasets
+- Exploring advanced Deep Learning models such as CNN and LSTM
+- Improving emotion classification performance
+- Enhancing noise reduction techniques
+- Supporting multiple languages
+- Developing a real-time emotion detection application
+
+Overall, this project provides a practical implementation of **Machine Learning for Speech Emotion Recognition**.
+
+---
+
+## Technologies Used
+
+- Python
+- Librosa
+- Scikit-learn
+- NumPy
+- Matplotlib
+- Pydub
+- Joblib
+- IPython
+- Google Colab
+- Support Vector Machine (SVM)
+
+---
+
+## Dataset
+
+**RAVDESS – Ryerson Audio-Visual Database of Emotional Speech and Song**
+
+Dataset includes emotional speech and song recordings from 24 professional actors.
+
+---
+
+## Author
+
+**Viamrsh P.S.**
